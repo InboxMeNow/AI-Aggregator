@@ -1,0 +1,27 @@
+{
+  "name": "multi-ai-aggregator",
+  "version": "1.0.0",
+  "description": "Multi-AI Aggregator - Send one prompt to multiple AI chat interfaces simultaneously",
+  "main": "server/index.js",
+  "scripts": {
+    "setup": "node server/setup.js",
+    "dev": "node server/index.js",
+    "dev:visible": "node server/index.js --headed"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "playwright": "^1.49.0",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "keywords": [
+    "ai",
+    "aggregator",
+    "chatgpt",
+    "gemini",
+    "claude",
+    "grok",
+    "perplexity"
+  ],
+  "license": "MIT"
+}

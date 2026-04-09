@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multi-AI Aggregator - Send one prompt to ChatGPT, Gemini, Claude, Grok & Perplexity simultaneously. Get the best synthesized answer.">
+  <title>AI Aggregator — Multi-Model Intelligence</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Marked.js for Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated background particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Main App Container -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">🧠</span>
+          <h1>AI Aggregator</h1>
+        </div>
+        <span class="badge">Multi-Model</span>
+      </div>
+      <div class="header-right">
+        <button class="btn-new-chat" id="btnNewChat" title="Cuộc trò chuyện mới">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>New Chat</span>
+        </button>
+        <button class="btn-icon" id="btnSettings" title="Settings" aria-label="Open settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Settings Panel (hidden by default) -->
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-content">
+        <h3>⚙️ Settings</h3>
+        <div class="settings-group">
+          <label>AI Models to query:</label>
+          <div class="model-toggles" id="modelToggles">
+            <label class="toggle-item" data-model="chatgpt"><input type="checkbox" checked><span class="toggle-dot" style="--dot-color: #10a37f"></span> 🤖 ChatGPT</label>
+            <label class="toggle-item" data-model="gemini"><input type="checkbox" checked><span class="toggle-dot" style="--dot-color: #8b5cf6"></span> 💎 Gemini</label>
+            <label class="toggle-item" data-model="claude"><input type="checkbox" checked><span class="toggle-dot" style="--dot-color: #f97316"></span> 🧠 Claude</label>
+            <label class="toggle-item" data-model="grok"><input type="checkbox" checked><span class="toggle-dot" style="--dot-color: #ef4444"></span> ⚡ Grok</label>
+            <label class="toggle-item" data-model="perplexity"><input type="checkbox" checked><span class="toggle-dot" style="--dot-color: #06b6d4"></span> 🔍 Perplexity</label>
+          </div>
+        </div>
+        <div class="settings-group">
+          <label for="synthesizerSelect">Synthesizer Model:</label>
+          <select id="synthesizerSelect">
+            <option value="chatgpt">🤖 ChatGPT</option>
+            <option value="gemini">💎 Gemini</option>
+            <option value="claude">🧠 Claude</option>
+            <option value="grok">⚡ Grok</option>
+            <option value="perplexity">🔍 Perplexity</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prompt Input Area -->
+    <section class="prompt-section">
+      <div class="prompt-card">
+        <div class="prompt-input-wrapper">
+          <textarea
+            id="promptInput"
+            placeholder="Ask anything... Your prompt will be sent to all selected AI models."
+            rows="3"
+            aria-label="Enter your prompt"
+          ></textarea>
+          <button class="btn-send" id="btnSend" title="Send prompt (Ctrl+Enter)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span>Send</span>
+          </button>
+        </div>
+        <div class="prompt-meta">
+          <div class="active-models" id="activeModels">
+            <span class="model-chip chatgpt">🤖 ChatGPT</span>
+            <span class="model-chip gemini">💎 Gemini</span>
+            <span class="model-chip claude">🧠 Claude</span>
+            <span class="model-chip grok">⚡ Grok</span>
+            <span class="model-chip perplexity">🔍 Perplexity</span>
+          </div>
+          <span class="shortcut-hint">Ctrl + Enter to send</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Area -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+
+      <!-- Individual Model Responses -->
+      <div class="section-header">
+        <h2>Model Responses</h2>
+        <span class="response-counter" id="responseCounter">0/0 complete</span>
+      </div>
+
+      <div class="model-cards-grid" id="modelCards">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <!-- Synthesis Section -->
+      <div class="synthesis-section" id="synthesisSection" style="display: none;">
+        <div class="section-header">
+          <h2>🏆 Synthesized Answer</h2>
+        </div>
+        <div class="synthesis-card" id="synthesisCard">
+          <div class="synthesis-header">
+            <span class="synthesis-badge" id="synthesisBadge">Synthesizing...</span>
+          </div>
+          <div class="synthesis-body" id="synthesisBody">
+            <div class="loading-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="synthesis-footer" id="synthesisFooter" style="display: none;">
+            <button class="btn-copy" id="btnCopySynthesis" title="Copy to clipboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section class="empty-state" id="emptyState">
+      <div class="empty-icon">🚀</div>
+      <h2>Ask All AIs at Once</h2>
+      <p>Enter a prompt above and get responses from ChatGPT, Gemini, Claude, Grok &amp; Perplexity simultaneously. The best answer will be synthesized for you.</p>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <span>Parallel Queries</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔄</span>
+          <span>Auto Synthesis</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🎯</span>
+          <span>Best Answer</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🆓</span>
+          <span>No API Keys</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
